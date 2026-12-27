@@ -1,0 +1,864 @@
+{
+  "Isolation43.Canonical": {
+    "type": "Isolation43.Canonical : Prop",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.Literal.closed": {
+    "type": "@Isolation43.Literal.closed : {V : Type u_1} → SimpleGraph V → Finset V → Set V",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.Literal.admissible": {
+    "type": "@Isolation43.Literal.admissible : {V : Type u_1} → SimpleGraph V → ℕ → Finset V → Prop",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.Literal.number": {
+    "type": "@Isolation43.Literal.number : {V : Type u_1} → SimpleGraph V → ℕ → ℕ",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.Literal.in_closed": {
+    "type": "@Isolation43.Literal.in_closed : ∀ {V : Type u_1} {G : SimpleGraph V} {D : Finset V} {w : V},\n  w ∈ Isolation43.Literal.closed G D ↔ ∃ d ∈ D, Isolation43.Near G d w",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.Literal.no_isolates": {
+    "type": "@Isolation43.Literal.no_isolates : ∀ {V : Type u_1} {G : SimpleGraph V} {D : Finset V},\n  (∀ (x : ↑↑D), ¬(SimpleGraph.induce (↑D) G).IsIsolated x) ↔ ∀ x ∈ D, ∃ y ∈ D, G.Adj x y",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.Literal.residual": {
+    "type": "@Isolation43.Literal.residual : ∀ {V : Type u_1} {G : SimpleGraph V} {k : ℕ} {D : Finset V},\n  (SimpleGraph.induce (Isolation43.Literal.closed G D)ᶜ G).CliqueFree k ↔\n    ∀ (W : Finset V), G.IsNClique k W → ∃ d ∈ D, ∃ w ∈ W, Isolation43.Near G d w",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.Literal.admissible_iff": {
+    "type": "@Isolation43.Literal.admissible_iff : ∀ {V : Type u_1} {G : SimpleGraph V} {k : ℕ} {D : Finset V},\n  Isolation43.Literal.admissible G k D ↔ Isolation43.Total G k D",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.Literal.number_eq": {
+    "type": "@Isolation43.Literal.number_eq : ∀ {V : Type u_1} (G : SimpleGraph V) (k : ℕ),\n  Isolation43.Literal.number G k = Isolation43.iota G k",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.Literal.min_exists": {
+    "type": "@Isolation43.Literal.min_exists : ∀ {V : Type u_1} {G : SimpleGraph V} {k : ℕ} [inst : Fintype V],\n  G.Connected →\n    3 ≤ k →\n      k + 2 < Fintype.card V →\n        IsLeast {n | ∃ D, Isolation43.Literal.admissible G k D ∧ D.card = n} (Isolation43.Literal.number G k)",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.Literal.pair": {
+    "type": "Isolation43.Literal.pair : ∀ (k : ℕ),\n  3 ≤ k →\n    IsLeast\n        {n |\n          k + 2 < n ∧\n            ∃ U x G,\n              Fintype.card U = n ∧\n                (G.Connected ∧ ∀ (p : U), (SimpleGraph.induce {v | v ≠ p} G).Connected) ∧\n                  3 ≤ Isolation43.Literal.number G k}\n        (Min.min (3 * k) (2 * k + 4)) ∧\n      IsLeast\n        {n |\n          k + 2 < n ∧\n            ∃ U x G,\n              Fintype.card U = n ∧\n                (G.Connected ∧ ∀ ⦃u v : U⦄, G.Adj u v → (G.deleteEdges {s(u, v)}).Connected) ∧\n                  3 ≤ Isolation43.Literal.number G k}\n        (Min.min (3 * k) (2 * k + 4))",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.Apart": {
+    "type": "@Isolation43.Apart : {V : Type u_1} → SimpleGraph V → Finset V → Finset V → Prop",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.Out": {
+    "type": "@Isolation43.Out : {V : Type u_1} → Finset V → Finset V → V → Prop",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.Apart.symm": {
+    "type": "@Isolation43.Apart.symm : ∀ {V : Type u_1} {G : SimpleGraph V} {A B : Finset V},\n  Isolation43.Apart G A B → Isolation43.Apart G B A",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.misses_clique": {
+    "type": "@Isolation43.misses_clique : ∀ {V : Type u_1} {G : SimpleGraph V} {k : ℕ} {A C : Finset V} {a : V},\n  G.IsNClique k A → a ∈ A → (∀ w ∈ C, ¬Isolation43.Near G a w) → Disjoint A C",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.witness_pair": {
+    "type": "@Isolation43.witness_pair : ∀ {V : Type u_1} {G : SimpleGraph V} {k : ℕ} {A : Finset V},\n  Isolation43.Remote G k → G.IsNClique k A → 1 < k → ∃ B, G.IsNClique k B ∧ Disjoint A B",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.three_cliques": {
+    "type": "@Isolation43.three_cliques : ∀ {V : Type u_1} {G : SimpleGraph V} {k : ℕ} {A B C : Finset V} [inst : Fintype V],\n  G.IsNClique k A →\n    G.IsNClique k B → G.IsNClique k C → Disjoint A B → Disjoint A C → Disjoint B C → 3 * k ≤ Fintype.card V",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.remote_apart": {
+    "type": "@Isolation43.remote_apart : ∀ {V : Type u_1} {G : SimpleGraph V} {k : ℕ} {A B : Finset V} [inst : Fintype V],\n  Isolation43.Remote G k →\n    Fintype.card V < 3 * k → G.IsNClique k A → G.IsNClique k B → Disjoint A B → Isolation43.Apart G A B",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.cover_three": {
+    "type": "@Isolation43.cover_three : ∀ {V : Type u_1} {G : SimpleGraph V} {k : ℕ} {A B : Finset V} {x y z : V} [inst : Fintype V],\n  Fintype.card V < 2 * k + 4 →\n    G.IsNClique k A →\n      G.IsNClique k B →\n        Disjoint A B →\n          Isolation43.Out A B x →\n            Isolation43.Out A B y →\n              Isolation43.Out A B z → x ≠ y → x ≠ z → y ≠ z → ∀ (w : V), w ∈ A ∨ w ∈ B ∨ w = x ∨ w = y ∨ w = z",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.replacement_disjoint": {
+    "type": "@Isolation43.replacement_disjoint : ∀ {V : Type u_1} {G : SimpleGraph V} {k : ℕ} {A B C D : Finset V}\n  [inst : Fintype V],\n  Isolation43.Remote G k →\n    Fintype.card V < 3 * k →\n      G.IsNClique k A →\n        G.IsNClique k B → G.IsNClique k C → G.IsNClique k D → Disjoint A B → Disjoint B C → Disjoint A D → Disjoint C D",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.one_side": {
+    "type": "@Isolation43.one_side : ∀ {V : Type u_1} {G : SimpleGraph V} {k : ℕ} {A B C : Finset V},\n  Disjoint A B → Isolation43.Apart G A B → G.IsNClique k C → (∀ w ∈ C, w ∈ A ∨ w ∈ B) → C ⊆ A ∨ C ⊆ B",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.Cross": {
+    "type": "@Isolation43.Cross : {V : Type u_1} → SimpleGraph V → (V → Prop) → V → V → Prop",
+    "axioms": []
+  },
+  "Isolation43.TwoCuts": {
+    "type": "@Isolation43.TwoCuts : {V : Type u_1} → SimpleGraph V → Prop",
+    "axioms": []
+  },
+  "Isolation43.reachable_closed": {
+    "type": "@Isolation43.reachable_closed : ∀ {V : Type u_1} {G : SimpleGraph V} {x y : V},\n  G.Reachable x y → ∀ (P : V → Prop), (∀ ⦃a b : V⦄, G.Adj a b → P a → P b) → P x → P y",
+    "axioms": []
+  },
+  "Isolation43.exists_cross": {
+    "type": "@Isolation43.exists_cross : ∀ {V : Type u_1} {G : SimpleGraph V},\n  G.Connected → ∀ (P : V → Prop), (∃ a, P a) → (∃ b, ¬P b) → ∃ a b, Isolation43.Cross G P a b",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.EdgeOK.twoCuts": {
+    "type": "@Isolation43.EdgeOK.twoCuts : ∀ {V : Type u_1} {G : SimpleGraph V}, Isolation43.EdgeOK G → Isolation43.TwoCuts G",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.third_vertex": {
+    "type": "@Isolation43.third_vertex : ∀ {V : Type u_1} [inst : Fintype V], 2 < Fintype.card V → ∀ (u v : V), ∃ z, z ≠ u ∧ z ≠ v",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.reach_without_edge": {
+    "type": "@Isolation43.reach_without_edge : ∀ {V : Type u_1} {G : SimpleGraph V} {x y u v p : V},\n  p = u ∨ p = v → (SimpleGraph.induce {w | w ≠ p} G).Connected → x ≠ p → y ≠ p → (G.deleteEdges {s(u, v)}).Reachable x y",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.VertexOK.edgeOK": {
+    "type": "@Isolation43.VertexOK.edgeOK : ∀ {V : Type u_1} {G : SimpleGraph V} [inst : Fintype V],\n  Isolation43.VertexOK G → 2 < Fintype.card V → Isolation43.EdgeOK G",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.vertexOK_of_deletions": {
+    "type": "@Isolation43.vertexOK_of_deletions : ∀ {V : Type u_1} {G : SimpleGraph V} [inst : Fintype V],\n  2 < Fintype.card V → (∀ (p : V), (SimpleGraph.induce {w | w ≠ p} G).Connected) → Isolation43.VertexOK G",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.TwoCuts.no_unique": {
+    "type": "@Isolation43.TwoCuts.no_unique : ∀ {V : Type u_1} {G : SimpleGraph V} {x y : V},\n  Isolation43.TwoCuts G →\n    ∀ (P : V → Prop), (∃ a, P a) → (∃ b, ¬P b) → (∀ ⦃a b : V⦄, Isolation43.Cross G P a b → a = x ∧ b = y) → False",
+    "axioms": []
+  },
+  "Isolation43.Near": {
+    "type": "@Isolation43.Near : {V : Type u_1} → SimpleGraph V → V → V → Prop",
+    "axioms": []
+  },
+  "Isolation43.Total": {
+    "type": "@Isolation43.Total : {V : Type u_1} → SimpleGraph V → ℕ → Finset V → Prop",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.iota": {
+    "type": "@Isolation43.iota : {V : Type u_1} → SimpleGraph V → ℕ → ℕ",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.Remote": {
+    "type": "@Isolation43.Remote : {V : Type u_1} → SimpleGraph V → ℕ → Prop",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.VertexOK": {
+    "type": "@Isolation43.VertexOK : {V : Type u_1} → SimpleGraph V → Prop",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.EdgeOK": {
+    "type": "@Isolation43.EdgeOK : {V : Type u_1} → SimpleGraph V → Prop",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.Orders": {
+    "type": "Isolation43.Orders : ({U : Type} → SimpleGraph U → Prop) → ℕ → Set ℕ",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.bound": {
+    "type": "Isolation43.bound : ℕ → ℕ",
+    "axioms": []
+  },
+  "Isolation43.Target": {
+    "type": "Isolation43.Target : ℕ → Prop",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.spread": {
+    "type": "Isolation43.spread : ∀ (P : Fin 6 → Prop) (r : Fin 6),\n  (∀ (i j : Fin 6), i ≠ r → j ≠ r → i + 1 = j → P i → P j) → P (r + 1) → ∀ (i : Fin 6), i ≠ r → P i",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.Frame": {
+    "type": "@Isolation43.Frame : {V : Type u_1} → SimpleGraph V → (Fin 6 → V) → Prop",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "Isolation43.Frame.avoid": {
+    "type": "@Isolation43.Frame.avoid : ∀ {V : Type u_1} {G : SimpleGraph V} {f : Fin 6 → V},\n  Isolation43.Frame G f → ∀ (p : V), ∃ r, ∀ (i : Fin 6), i ≠ r → f i ≠ p",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.Frame.contact": {
+    "type": "@Isolation43.Frame.contact : ∀ {V : Type u_1} {G : SimpleGraph V} {f : Fin 6 → V},\n  Isolation43.Frame G f → ∀ (r : Fin 6) (v : V), ∃ i, i ≠ r ∧ Isolation43.Near G (f i) v",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "Isolation43.Frame.deleted": {
+    "type": "@Isolation43.Frame.deleted : ∀ {V : Type u_1} {G : SimpleGraph V} {f : Fin 6 → V},\n  Isolation43.Frame G f → ∀ (p : V), (SimpleGraph.induce {v | v ≠ p} G).Connected",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.Frame.vertexOK": {
+    "type": "@Isolation43.Frame.vertexOK : ∀ {V : Type u_1} {G : SimpleGraph V} {f : Fin 6 → V} [inst : Fintype V],\n  Isolation43.Frame G f → 2 < Fintype.card V → Isolation43.VertexOK G",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.Attains": {
+    "type": "Isolation43.Attains : ℕ → ℕ → Prop",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.nine_attains": {
+    "type": "Isolation43.nine_attains : Isolation43.Attains 3 (Isolation43.bound 3)",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.overlap_attains": {
+    "type": "Isolation43.overlap_attains : ∀ (m : ℕ), Isolation43.Attains (m + 1) (2 * (m + 1) + 4)",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.sharp": {
+    "type": "Isolation43.sharp : ∀ (k : ℕ), 3 ≤ k → Isolation43.Attains k (Isolation43.bound k)",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.legal": {
+    "type": "Isolation43.legal : ∀ (k : ℕ), 3 ≤ k → k + 2 < Isolation43.bound k",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.membership": {
+    "type": "Isolation43.membership : ∀ (k : ℕ),\n  3 ≤ k →\n    Isolation43.bound k ∈ Isolation43.Orders (fun {U} => Isolation43.VertexOK) k ∧\n      Isolation43.bound k ∈ Isolation43.Orders (fun {U} => Isolation43.EdgeOK) k",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.least_vertex": {
+    "type": "Isolation43.least_vertex : ∀ (k : ℕ),\n  3 ≤ k → IsLeast (Isolation43.Orders (fun {U} => Isolation43.VertexOK) k) (Isolation43.bound k)",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.least_edge": {
+    "type": "Isolation43.least_edge : ∀ (k : ℕ),\n  3 ≤ k → IsLeast (Isolation43.Orders (fun {U} => Isolation43.EdgeOK) k) (Isolation43.bound k)",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.first_orders": {
+    "type": "Isolation43.first_orders : ∀ (k : ℕ),\n  3 ≤ k →\n    IsLeast (Isolation43.Orders (fun {U} => Isolation43.VertexOK) k) (Min.min (3 * k) (2 * k + 4)) ∧\n      IsLeast (Isolation43.Orders (fun {U} => Isolation43.EdgeOK) k) (Min.min (3 * k) (2 * k + 4))",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.result": {
+    "type": "Isolation43.result : ∀ (k : ℕ), 3 ≤ k → Isolation43.Target k",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.lone_crossing": {
+    "type": "@Isolation43.lone_crossing : ∀ {V : Type u_1} {G : SimpleGraph V} {C D : Finset V} {a b x : V},\n  (∀ (w : V), w ∈ C ∨ w ∈ D ∨ w = a ∨ w = b ∨ w = x) →\n    Isolation43.Apart G C D →\n      (∀ u ∈ C, ¬G.Adj u b) →\n        (∀ v ∈ D, ¬G.Adj a v) →\n          ¬G.Adj a b →\n            (∀ u ∈ C, ¬G.Adj u x) → ∀ ⦃u v : V⦄, Isolation43.Cross G (fun t => t ∈ C ∨ t = a) u v → u = a ∧ v = x",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.no_shared_exit": {
+    "type": "@Isolation43.no_shared_exit : ∀ {V : Type u_1} {G : SimpleGraph V} {k : ℕ} {A B : Finset V} {a b x : V}\n  [inst : Fintype V],\n  Isolation43.Remote G k →\n    Isolation43.TwoCuts G →\n      Fintype.card V < 3 * k →\n        Fintype.card V < 2 * k + 4 →\n          G.IsNClique k A → G.IsNClique k B → Disjoint A B → a ∈ A → b ∈ B → G.Adj a x → G.Adj b x → False",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.Exit": {
+    "type": "@Isolation43.Exit : {V : Type u_1} → SimpleGraph V → Finset V → Finset V → V → Prop",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.Solo": {
+    "type": "@Isolation43.Solo : {V : Type u_1} → SimpleGraph V → Finset V → Finset V → Prop",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.has_exit": {
+    "type": "@Isolation43.has_exit : ∀ {V : Type u_1} {G : SimpleGraph V} {A B : Finset V},\n  G.Connected → A.Nonempty → B.Nonempty → Disjoint A B → Isolation43.Apart G A B → ∃ x, Isolation43.Exit G A B x",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.solo_or_solo": {
+    "type": "@Isolation43.solo_or_solo : ∀ {V : Type u_1} {G : SimpleGraph V} {k : ℕ} {A B : Finset V} {x y : V} [inst : Fintype V],\n  Fintype.card V < 2 * k + 4 →\n    G.IsNClique k A →\n      G.IsNClique k B →\n        Disjoint A B →\n          Isolation43.Exit G A B x →\n            Isolation43.Exit G B A y →\n              (∀ ⦃z : V⦄, Isolation43.Exit G A B z → Isolation43.Exit G B A z → False) →\n                Isolation43.Solo G A B ∨ Isolation43.Solo G B A",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.solo_crossing": {
+    "type": "@Isolation43.solo_crossing : ∀ {V : Type u_1} {G : SimpleGraph V} {A B : Finset V} {a b x : V},\n  Isolation43.Apart G A B →\n    (∀ (w : V), Isolation43.Exit G A B w → w = x) →\n      Isolation43.Exit G A B x →\n        ¬Isolation43.Exit G B A x →\n          Isolation43.Cross G (fun w => w ∈ A ∨ w = x) a b → a = x ∧ Isolation43.Out A B b ∧ G.Adj x b",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.misses_smaller": {
+    "type": "@Isolation43.misses_smaller : ∀ {V : Type u_1} {G : SimpleGraph V} {k : ℕ} {A C : Finset V} {a : V},\n  G.IsNClique k C → G.IsNClique k A → a ∈ A → a ∉ C → ¬C ⊆ A",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.no_middle": {
+    "type": "@Isolation43.no_middle : ∀ {V : Type u_1} {G : SimpleGraph V} {k : ℕ} {A B : Finset V} {x y : V},\n  Isolation43.Remote G k →\n    Isolation43.Apart G A B →\n      G.IsNClique k A →\n        G.IsNClique k B →\n          Disjoint A B →\n            Isolation43.Exit G A B x →\n              Isolation43.Exit G B A y → y ≠ x → (∀ (w : V), Isolation43.Out A B w → Isolation43.Near G x w) → False",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.no_solo": {
+    "type": "@Isolation43.no_solo : ∀ {V : Type u_1} {G : SimpleGraph V} {k : ℕ} {A B : Finset V} {y : V} [inst : Fintype V],\n  Isolation43.Remote G k →\n    Isolation43.TwoCuts G →\n      Fintype.card V < 2 * k + 4 →\n        G.IsNClique k A →\n          G.IsNClique k B →\n            Disjoint A B →\n              Isolation43.Apart G A B →\n                (∀ ⦃z : V⦄, Isolation43.Exit G A B z → Isolation43.Exit G B A z → False) →\n                  Isolation43.Exit G B A y → Isolation43.Solo G A B → False",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.pair_lower": {
+    "type": "@Isolation43.pair_lower : ∀ {V : Type u_1} {G : SimpleGraph V} {k : ℕ} {A B : Finset V} [inst : Fintype V],\n  G.Connected →\n    Isolation43.Remote G k →\n      Isolation43.TwoCuts G →\n        0 < k → G.IsNClique k A → G.IsNClique k B → Disjoint A B → Isolation43.bound k ≤ Fintype.card V",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.edge_lower": {
+    "type": "@Isolation43.edge_lower : ∀ {V : Type u_1} {G : SimpleGraph V} {k : ℕ} [inst : Fintype V],\n  3 ≤ k →\n    k + 2 < Fintype.card V → Isolation43.EdgeOK G → 3 ≤ Isolation43.iota G k → Isolation43.bound k ≤ Fintype.card V",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.vertex_lower": {
+    "type": "@Isolation43.vertex_lower : ∀ {V : Type u_1} {G : SimpleGraph V} {k : ℕ} [inst : Fintype V],\n  3 ≤ k →\n    k + 2 < Fintype.card V → Isolation43.VertexOK G → 3 ≤ Isolation43.iota G k → Isolation43.bound k ≤ Fintype.card V",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.Nine.group": {
+    "type": "Isolation43.Nine.group : Fin 9 → Fin 6",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "Isolation43.Nine.joined": {
+    "type": "Isolation43.Nine.joined : Fin 9 → Fin 9 → Prop",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "Isolation43.Nine.graph": {
+    "type": "Isolation43.Nine.graph : SimpleGraph (Fin 9)",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "Isolation43.Nine.decAdj": {
+    "type": "Isolation43.Nine.decAdj : DecidableRel Isolation43.Nine.graph.Adj",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "Isolation43.Nine.decNear": {
+    "type": "Isolation43.Nine.decNear : (x y : Fin 9) → Decidable (Isolation43.Near Isolation43.Nine.graph x y)",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "Isolation43.Nine.anchor": {
+    "type": "Isolation43.Nine.anchor : Fin 6 → Fin 9",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "Isolation43.Nine.frame": {
+    "type": "Isolation43.Nine.frame : Isolation43.Frame Isolation43.Nine.graph Isolation43.Nine.anchor",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.Nine.vertex": {
+    "type": "Isolation43.Nine.vertex : Isolation43.VertexOK Isolation43.Nine.graph",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.Nine.witness": {
+    "type": "Isolation43.Nine.witness : Fin 9 → Fin 9 → Finset (Fin 9)",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.Nine.table": {
+    "type": "Isolation43.Nine.table : ∀ (x y : Fin 9),\n  Isolation43.Nine.graph.Adj x y →\n    Isolation43.Nine.graph.IsNClique 3 (Isolation43.Nine.witness x y) ∧\n      ∀ w ∈ Isolation43.Nine.witness x y,\n        ¬Isolation43.Near Isolation43.Nine.graph x w ∧ ¬Isolation43.Near Isolation43.Nine.graph y w",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.Nine.remote": {
+    "type": "Isolation43.Nine.remote : Isolation43.Remote Isolation43.Nine.graph 3",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.Nine.three": {
+    "type": "Isolation43.Nine.three : 3 ≤ Isolation43.iota Isolation43.Nine.graph 3",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.Nine.edge": {
+    "type": "Isolation43.Nine.edge : Isolation43.EdgeOK Isolation43.Nine.graph",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.Overlap.Index": {
+    "type": "Isolation43.Overlap.Index : ℕ → Type",
+    "axioms": []
+  },
+  "Isolation43.Overlap.Point": {
+    "type": "Isolation43.Overlap.Point : ℕ → Type",
+    "axioms": []
+  },
+  "Isolation43.Overlap.joined": {
+    "type": "@Isolation43.Overlap.joined : {m : ℕ} → Isolation43.Overlap.Point m → Isolation43.Overlap.Point m → Prop",
+    "axioms": []
+  },
+  "Isolation43.Overlap.symmetry": {
+    "type": "@Isolation43.Overlap.symmetry : ∀ {m : ℕ} (a b : Isolation43.Overlap.Point m),\n  Isolation43.Overlap.joined a b → Isolation43.Overlap.joined b a",
+    "axioms": []
+  },
+  "Isolation43.Overlap.no_loop": {
+    "type": "@Isolation43.Overlap.no_loop : ∀ {m : ℕ} (a : Isolation43.Overlap.Point m), ¬Isolation43.Overlap.joined a a",
+    "axioms": []
+  },
+  "Isolation43.Overlap.graph": {
+    "type": "Isolation43.Overlap.graph : (m : ℕ) → SimpleGraph (Isolation43.Overlap.Point m)",
+    "axioms": []
+  },
+  "Isolation43.Overlap.order": {
+    "type": "Isolation43.Overlap.order : ∀ (m : ℕ), Fintype.card (Isolation43.Overlap.Point m) = 2 * (m + 1) + 4",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.Overlap.point": {
+    "type": "@Isolation43.Overlap.point : {m : ℕ} → Bool → Isolation43.Overlap.Index m → Isolation43.Overlap.Point m",
+    "axioms": []
+  },
+  "Isolation43.Overlap.point_inj": {
+    "type": "@Isolation43.Overlap.point_inj : ∀ {m : ℕ} (s : Bool), Function.Injective (Isolation43.Overlap.point s)",
+    "axioms": []
+  },
+  "Isolation43.Overlap.port": {
+    "type": "@Isolation43.Overlap.port : {m : ℕ} → Bool → Bool → Isolation43.Overlap.Point m",
+    "axioms": []
+  },
+  "Isolation43.Overlap.anchor": {
+    "type": "Isolation43.Overlap.anchor : (m : ℕ) → Fin 6 → Isolation43.Overlap.Point m",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "Isolation43.Overlap.anchor_injective": {
+    "type": "Isolation43.Overlap.anchor_injective : ∀ (m : ℕ), Function.Injective (Isolation43.Overlap.anchor m)",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.Overlap.anchor_step": {
+    "type": "Isolation43.Overlap.anchor_step : ∀ (m : ℕ) (i : Fin 6),\n  (Isolation43.Overlap.graph m).Adj (Isolation43.Overlap.anchor m i) (Isolation43.Overlap.anchor m (i + 1))",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.Overlap.port_near": {
+    "type": "@Isolation43.Overlap.port_near : ∀ {m : ℕ} (s p : Bool) (i : Isolation43.Overlap.Index m),\n  Isolation43.Near (Isolation43.Overlap.graph m) (Isolation43.Overlap.port s p) (Isolation43.Overlap.point s i)",
+    "axioms": []
+  },
+  "Isolation43.Overlap.contacts": {
+    "type": "@Isolation43.Overlap.contacts : ∀ {m : ℕ} (v : Isolation43.Overlap.Point m),\n  ∃ i j,\n    i ≠ j ∧\n      Isolation43.Near (Isolation43.Overlap.graph m) (Isolation43.Overlap.anchor m i) v ∧\n        Isolation43.Near (Isolation43.Overlap.graph m) (Isolation43.Overlap.anchor m j) v",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "Isolation43.Overlap.frame": {
+    "type": "Isolation43.Overlap.frame : ∀ (m : ℕ), Isolation43.Frame (Isolation43.Overlap.graph m) (Isolation43.Overlap.anchor m)",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.Overlap.vertex": {
+    "type": "Isolation43.Overlap.vertex : ∀ (m : ℕ), Isolation43.VertexOK (Isolation43.Overlap.graph m)",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.Overlap.edge": {
+    "type": "Isolation43.Overlap.edge : ∀ (m : ℕ), Isolation43.EdgeOK (Isolation43.Overlap.graph m)",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.Overlap.witness": {
+    "type": "Isolation43.Overlap.witness : (m : ℕ) → Bool → Bool → Finset (Isolation43.Overlap.Point m)",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.Overlap.witness_mem": {
+    "type": "@Isolation43.Overlap.witness_mem : ∀ {m : ℕ} {v : Isolation43.Overlap.Point m} {s p : Bool},\n  v ∈ Isolation43.Overlap.witness m s p → ∃ i, i ≠ Sum.inl p ∧ Isolation43.Overlap.point s i = v",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.Overlap.witness_card": {
+    "type": "Isolation43.Overlap.witness_card : ∀ (m : ℕ) (s p : Bool), (Isolation43.Overlap.witness m s p).card = m + 1",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.Overlap.witness_clique": {
+    "type": "Isolation43.Overlap.witness_clique : ∀ (m : ℕ) (s p : Bool),\n  (Isolation43.Overlap.graph m).IsNClique (m + 1) (Isolation43.Overlap.witness m s p)",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.Overlap.other_far": {
+    "type": "@Isolation43.Overlap.other_far : ∀ {m : ℕ} {s p : Bool} {v : Isolation43.Overlap.Point m}\n  (i : Isolation43.Overlap.Index m),\n  v ∈ Isolation43.Overlap.witness m (!s) p →\n    ¬Isolation43.Near (Isolation43.Overlap.graph m) (Isolation43.Overlap.point s i) v",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.Overlap.connector_far": {
+    "type": "@Isolation43.Overlap.connector_far : ∀ {m : ℕ} {s p : Bool} {v : Isolation43.Overlap.Point m},\n  v ∈ Isolation43.Overlap.witness m s p → ¬Isolation43.Near (Isolation43.Overlap.graph m) (Sum.inr p) v",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.Overlap.every_edge": {
+    "type": "@Isolation43.Overlap.every_edge : ∀ {m : ℕ} (a b : Isolation43.Overlap.Point m),\n  (Isolation43.Overlap.graph m).Adj a b →\n    ∃ W,\n      (Isolation43.Overlap.graph m).IsNClique (m + 1) W ∧\n        ∀ w ∈ W,\n          ¬Isolation43.Near (Isolation43.Overlap.graph m) a w ∧ ¬Isolation43.Near (Isolation43.Overlap.graph m) b w",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.Overlap.remote": {
+    "type": "Isolation43.Overlap.remote : ∀ (m : ℕ), Isolation43.Remote (Isolation43.Overlap.graph m) (m + 1)",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.Overlap.three": {
+    "type": "Isolation43.Overlap.three : ∀ (m : ℕ), 3 ≤ Isolation43.iota (Isolation43.Overlap.graph m) (m + 1)",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.iota_le": {
+    "type": "@Isolation43.iota_le : ∀ {V : Type u_1} {G : SimpleGraph V} {k : ℕ} {D : Finset V},\n  Isolation43.Total G k D → Isolation43.iota G k ≤ D.card",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.iota_attained": {
+    "type": "@Isolation43.iota_attained : ∀ {V : Type u_1} {G : SimpleGraph V} {k : ℕ} [inst : Fintype V],\n  G.Connected → 0 < k → 1 < Fintype.card V → ∃ D, Isolation43.Total G k D ∧ D.card = Isolation43.iota G k",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.empty_iff": {
+    "type": "@Isolation43.empty_iff : ∀ {V : Type u_1} {G : SimpleGraph V} {k : ℕ}, Isolation43.Total G k ∅ ↔ ¬∃ W, G.IsNClique k W",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.singleton_fails": {
+    "type": "@Isolation43.singleton_fails : ∀ {V : Type u_1} {G : SimpleGraph V} {k : ℕ} (x : V), ¬Isolation43.Total G k {x}",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.pair_no_isolates": {
+    "type": "@Isolation43.pair_no_isolates : ∀ {V : Type u_1} {G : SimpleGraph V} {u v : V},\n  G.Adj u v → ∀ x ∈ {u, v}, ∃ y ∈ {u, v}, G.Adj x y",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.remote_of_three": {
+    "type": "@Isolation43.remote_of_three : ∀ {V : Type u_1} {G : SimpleGraph V} {k : ℕ},\n  3 ≤ Isolation43.iota G k → Isolation43.Remote G k",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.small_pair": {
+    "type": "@Isolation43.small_pair : ∀ {V : Type u_1} {G : SimpleGraph V} {k : ℕ} {D : Finset V},\n  Isolation43.Total G k D → D.Nonempty → D.card ≤ 2 → ∃ x y, G.Adj x y ∧ D = {x, y}",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.remote_no_pair": {
+    "type": "@Isolation43.remote_no_pair : ∀ {V : Type u_1} {G : SimpleGraph V} {k : ℕ} {u v : V},\n  Isolation43.Remote G k → G.Adj u v → ¬Isolation43.Total G k {u, v}",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.Remote.has_clique": {
+    "type": "@Isolation43.Remote.has_clique : ∀ {V : Type u_1} {G : SimpleGraph V} {k : ℕ} [inst : Fintype V],\n  Isolation43.Remote G k → G.Connected → 1 < Fintype.card V → ∃ A, G.IsNClique k A",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Isolation43.edge_criterion": {
+    "type": "@Isolation43.edge_criterion : ∀ {V : Type u_1} {G : SimpleGraph V} {k : ℕ} [inst : Fintype V],\n  G.Connected → 0 < k → 1 < Fintype.card V → (3 ≤ Isolation43.iota G k ↔ Isolation43.Remote G k)",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

@@ -1,0 +1,189 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=24mm,headheight=15pt,headsep=10mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor,microtype,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=accent]{hyperref}
+\definecolor{accent}{HTML}{00685D}
+\definecolor{ink}{HTML}{203449}
+\definecolor{warm}{HTML}{AC421C}
+\hypersetup{pdftitle={The first order with total clique isolation number at least three},
+  pdfauthor={Bowen Zuo and Xiaojuan Luo},pdfsubject={Extremal graph theory}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{accent}\sffamily\small TOTAL CLIQUE ISOLATION}
+\fancyhead[R]{\color{ink}\sffamily\small Graph theory}
+\fancyfoot[L]{\color{ink}\sffamily\small Zuo and Luo}
+\fancyfoot[R]{\color{ink}\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\heading}[1]{\par\vspace{4pt}{\large\sffamily\bfseries\color{accent}#1}\par\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\iso}{\iota_{\mathrm t}}
+\newcommand{\sm}{\setminus}
+\begin{document}
+\color{ink}
+{\fontsize{20.74}{25}\selectfont\bfseries The first order with total clique isolation\\
+number at least three\par}
+
+{\large Bowen Zuo \quad and \quad Xiaojuan Luo$^{*}$\par}
+{\small East China University of Science and Technology, Shanghai, China\\
+\texttt{blackwhitez246@gmail.com}\quad
+$^{*}$Corresponding author: \texttt{luoxj@ecust.edu.cn}\par}
+\vspace{6pt}
+\begin{quote}
+\small\textbf{Abstract.}
+How small can a bridgeless graph be if no edge has a closed
+neighbourhood meeting every $k$-clique? For $k\ge3$ and connected
+graphs of order greater than $k+2$, the answer is nine for triangles
+and $2k+4$ for larger cliques. It is unchanged if we require
+$2$-vertex-connectivity. Under this edge condition, below the proposed order any two disjoint
+$k$-cliques must be anticomplete. Allowing their replacements to overlap
+the original cliques yields either a bridge or an edge whose closed
+neighbourhood meets every $k$-clique.
+\end{quote}
+\heading{The first threshold}
+All graphs are finite, simple, undirected and connected, with at least two vertices. For an integer $k\ge3$, a set $D$ is
+\emph{total $k$-clique isolating} if $G[D]$ has no isolated vertex and $G-N[D]$
+contains no $K_k$, where $N[D]=\bigcup_{u\in D}N[u]$. Write $\iso(G,k)$ for the minimum size of such a set. We allow $D=\varnothing$.
+
+\lead{Theorem} Among connected graphs of order $n>k+2$ satisfying
+$\iso(G,k)\ge3$, let $m_v(k)$ and $m_e(k)$ denote the least orders subject,
+respectively, to remaining connected after deletion of any one vertex or any
+one edge. Then
+\[
+  \boxed{\quad m_v(k)=m_e(k)=\min\{3k,\,2k+4\}.\quad}
+\]
+This determines the first crossing of $2$ for $\ell=2$ and $k\ge3$ in
+Xiao and Zhang's Problem 4.2 [1]. The sharp bound at every order remains a broader question.
+For $n>k+2$ every graph attaining the bound $2n/(k+2)$ of Cao, An and Wu
+has a bridge [1, Theorems~1.1--1.2], [2, Theorem~2].
+Indeed, each attached block has just one edge to the base graph.
+Excluding equality alone gives $2n>3(k+2)$ when $\iso(G,k)\ge3$.
+For $k=3$ this still allows eight vertices.
+
+\heading{An equivalent local condition}
+Since the graph is connected and has at least two vertices,
+the full vertex set is feasible. The empty set works exactly when there is no
+$k$-clique. A singleton never works. A pair works exactly when its two vertices form an edge and their closed neighbourhoods together meet every $k$-clique.
+As the graph has at least one edge, $\iso(G,k)\ge3$ is thus equivalent to
+\[
+  \text{for every }uv\in E(G)\text{ there is a }k\text{-clique }
+  W\subseteq V(G)\sm (N[u]\cup N[v]). \tag{1}
+\]
+The witness $W$ may depend on the edge. In fact, no single clique
+could witness every edge, since any internal edge of that clique would
+already meet it. We will use (1) to replace one clique at a time.
+
+\newpage
+\heading{Related work and scope}
+A public note in the Infinilux repository [3, Sections 1--2] gives the
+upper bound two through $n=2k+2$ for $2$-edge-connected graphs with
+$k\ge3$, and gives maximum three at $n=2k+4$ in that class.
+Its latter construction has a cut vertex: deleting a support separates
+its attached clique. The small-order bound also applies to the vertex
+class, since every graph in that class is bridgeless.
+
+Relative to those results, the order to exclude is $2k+3$ for $k\ge4$.
+For $k=3$ this order is attainable, even with vertex connectivity two.
+For larger $k$ we realize $2k+4$ with vertex connectivity two as well.
+We give an independent proof throughout.
+
+\heading{The common lower bound}
+Every nontrivial cut has at least
+two edges in either class. Indeed, a sole crossing edge is a bridge, and
+deleting its endpoint on a side of size at least two disconnects the graph.
+
+Assume (1) and suppose $n<3k$ and $n<2k+4$. Some $k$-clique exists by (1).
+Applying (1) to one of its edges gives a disjoint $k$-clique.
+\emph{Any two disjoint $k$-cliques have no edge between them}, since the ends of
+a joining edge see both entire cliques and would require $k$ further vertices.
+
+\lead{The remaining vertices} Fix disjoint $k$-cliques $A,B$. Put $R=V(G)\sm(A\cup B)$, so $|R|\le3$.
+Let $S,T\subseteq R$ be the vertices adjacent to at least one vertex of $A,B$,
+respectively. Both sets are nonempty by connectivity.
+
+\lead{A shared neighbour} Suppose $x\in S\cap T$ and choose $a\in A$ and
+$b\in B$ adjacent to $x$. Let $C$ witness $xb$ and $D$ witness $xa$.
+Then $C$ is disjoint from $B$, $D$ is disjoint from $A$, and neither
+meets $N[x]$. Also $C$ meets $A$, since otherwise $A,B,C$ would be
+three disjoint $k$-cliques. If $p\in C\cap D$, take $q\in C\cap A$.
+Then $p\ne q$ and $pq$ joins the disjoint cliques $D,A$, a contradiction.
+Thus $C$ and $D$ are disjoint.
+
+Both witnesses avoid $N[x]$, so $a,b,x$ lie outside $C\cup D$. These three distinct vertices exhaust the available space since $n<2k+4$. Between $C\cup\{a\}$ and $D\cup\{b\}$ there is
+no edge, by the disjoint-clique observation applied to the four
+pairs $(A,B),(A,D),(C,B),(C,D)$. Since $x$ misses $C$, the only edge leaving $C\cup\{a\}$ is $ax$.
+This contradicts the cut condition.
+
+\lead{No shared neighbour} Suppose $S\cap T=\varnothing$. As $|R|\le3$,
+we may interchange $A,B$ so that $S=\{x\}$. Every edge leaving
+$A\cup\{x\}$ has one endpoint $x$ and the other in $R\sm\{x\}$.
+At least two such edges are required. Simplicity forces exactly two
+other points in $R$, both adjacent to $x$. In particular, $xy$ is an
+edge for any $y\in T$.
+
+Now $N[x]\cup N[y]$ contains all of $R$ and at least one point of
+each of $A,B$. Its complement is split into two sets of size less than $k$
+with no edge between them. No $k$-clique remains, contradicting (1).
+This proves the lower bound in both classes.
+
+\vspace{6pt}
+The two cases account for every choice of disjoint cliques. No
+assumption about a nearest pair is needed. In particular, a witness
+using some of the remaining vertices is allowed in the shared-neighbour
+case, where the count is made from $C$ and $D$ rather than from $A$ and $B$.
+
+\newpage
+\heading{Constructions attaining the bound}
+\lead{Nine vertices for $k=3$} Replace the six successive vertices of a cycle
+by disjoint cliques of sizes $1,2,1,2,1,2$. Join consecutive groups completely
+and add no other edges. Each edge lies in the union of two consecutive
+groups $i,i+1$, even when both ends are in the same group.
+The two closed neighbourhoods meet only groups $i-1$ through $i+2$.
+Groups $i+3$ and $i+4$ form a triangle witnessing (1), with indices modulo six.
+Visiting each group in turn and traversing all its vertices gives a spanning
+cycle.
+
+\lead{Two subdivided edges for $k\ge4$} Take disjoint complete
+graphs $L,M$ of order $k+1$. Choose distinct $a_0,a_1\in L$ and distinct
+$b_0,b_1\in M$. Add two new vertices $x_0,x_1$, joining each $x_i$ only to
+$a_i$ and $b_i$. There are $2k+4$ vertices. An edge inside a complete graph
+leaves the opposite one untouched. For $a_ix_i$ use the clique $M\sm\{b_i\}$,
+and for $x_ib_i$ use $L\sm\{a_i\}$. Thus (1) holds. In each complete graph
+take a spanning path between the two chosen vertices. The two paths together
+with the four new edges form a spanning cycle.
+
+\begin{center}
+\includegraphics[width=.94\textwidth]{examples.pdf}\\[5pt]
+\begin{minipage}{.94\textwidth}
+\small\sffamily
+A \textcolor{warm}{\textbf{marked edge}} and a
+\textcolor{accent}{\textbf{witness clique}} in each construction.
+In (b), the top connector sees only one vertex of the right-hand clique.
+\end{minipage}
+\end{center}
+
+In either graph, deleting a vertex or a cycle edge leaves a spanning path,
+and deleting an edge outside the cycle preserves the cycle. Both orders are
+strictly greater than $k+2$. For $k=3$ the smaller expression is $3k=9$. For $k\ge4$ it is $2k+4$, with equality of the two expressions at $k=4$. This proves the theorem.\hfill$\square$
+
+
+\lead{Formal verification} The accompanying Lean proof states both minima
+as \texttt{IsLeast} in \texttt{Isolation43.Literal.pair}. It proves connectivity
+after deletion via six distinguished cycle positions. The spanning cycles
+above give a separate direct argument.
+
+{\small\textbf{Contributions.} Bowen Zuo provided the ideas, decisions and methods
+and coordinated the work. Xiaojuan Luo supervised the research direction.
+AI assisted with tasks including writing code. No grant number applies.\par}
+\vfill
+{\footnotesize\raggedright
+\textbf{References}\par [1] W. Xiao and G. Zhang,
+\emph{On graphs with maximum total $k$-clique isolation number},
+\href{https://arxiv.org/abs/2612.41321v1}{arXiv:2612.41321v1}, Problem 4.2, p.~13 (2026).\par
+[2] N. Zhang, M. Wang and M. Xu, \emph{Graphs with Total $k$-Clique Isolation Number Equal to
+$2n/(k+2)$}, \href{https://arxiv.org/abs/2612.37290v1}{arXiv:2612.37290v1}, Theorem~2 (2026).\par
+[3] Infinilux repository, \emph{Total clique isolation in highly connected graphs:
+sharp small orders and asymptotic bounds},
+\href{https://github.com/Infinilux/xiaoti-kuangzuo/blob/3fb7b83a180a9c3804807e46eb9ae26fb5dadb97/adjacent-math/total-clique-isolation/paper/ConnectivityBounds.md}{repository note, commit \texttt{3fb7b83}, 26 December 2026},
+Sections 1--2.\par}
+\end{document}

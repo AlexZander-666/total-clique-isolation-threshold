@@ -1,0 +1,13 @@
+k 3 routes 1 overlap 2 2 outside [0, 4, 8] cut [(0, 8)]
+k 3 routes 2 overlap 2 2 outside [0, 4, 8, 9] cut [(0, 8), (1, 9)]
+mixed pair rejected: second witness contains 4 adjacent to 8
+k 4 routes 1 overlap 3 3 outside [0, 5, 10] cut [(0, 10)]
+k 4 routes 2 overlap 3 3 outside [0, 5, 10, 11] cut [(0, 10), (1, 11)]
+mixed pair rejected: second witness contains 5 adjacent to 10
+k 5 routes 1 overlap 4 4 outside [0, 6, 12] cut [(0, 12)]
+k 5 routes 2 overlap 4 4 outside [0, 6, 12, 13] cut [(0, 12), (1, 13)]
+mixed pair rejected: second witness contains 6 adjacent to 12
+k 6 routes 1 overlap 5 5 outside [0, 7, 14] cut [(0, 14)]
+k 6 routes 2 overlap 5 5 outside [0, 7, 14, 15] cut [(0, 14), (1, 15)]
+mixed pair rejected: second witness contains 7 adjacent to 14
+FIXED controls PASS

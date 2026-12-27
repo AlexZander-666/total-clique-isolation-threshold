@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying paper if you use the theorem."
+title: "The first order with total clique isolation number at least three"
+type: software
+version: 1.0.0
+authors:
+  - family-names: Zuo
+    given-names: Bowen
+    email: blackwhitez246@gmail.com
+    affiliation: East China University of Science and Technology
+  - family-names: Luo
+    given-names: Xiaojuan
+    email: luoxj@ecust.edu.cn
+    affiliation: East China University of Science and Technology
+contact:
+  - family-names: Luo
+    given-names: Xiaojuan
+    email: luoxj@ecust.edu.cn
+license: Apache-2.0
