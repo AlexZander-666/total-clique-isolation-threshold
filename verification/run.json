@@ -1,0 +1,72 @@
+{
+  "schema": "spark-local-lean-v1",
+  "source_commit": "16c2318586ee0e054ce14df0eab945e6e865ed3e",
+  "source_repo": "AlexZander-666/total-clique-isolation-threshold",
+  "host": "spark-8f40",
+  "arch": "aarch64",
+  "clean_build": true,
+  "exit_code": 0,
+  "build_log_sha256": "119776fa848d12ee664748bf49079b8fb4556495fb11ef7ff0623169e6ba4752",
+  "kernel_log_sha256": "84047db8036617f570150d4365ca27b21c7eaca5e37c240bdf1ef069e78029b5",
+  "kernel_log": "verification/kernel.log",
+  "claims": [
+    {
+      "claim_id": "two-minima",
+      "statement_hash": "572bc9bd31df69d56ab42577537a2da24c11ccb189a65299b837fe3c2274b1a0",
+      "natural_statement": "For each integer k >= 3, among finite simple undirected connected graphs of order n > k+2 with total k-clique isolation number at least three, the least order is min(3k,2k+4) in each of the two classes defined by connectivity after every single vertex deletion and connectivity after every single edge deletion, respectively. The empty isolating set is allowed.",
+      "proof_declaration": "Isolation43.Literal.pair",
+      "canonical_declaration": "Isolation43.Canonical",
+      "lean_file": "lean/Contract43.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "project_source_sha256": {
+    "lean/Audit43.lean": "0d8810a69eec3cbdff26b30f8259cb969e58909ea7a0d26cf459202c555c7aa4",
+    "lean/Contract43.lean": "788157a850969f80b2266c3dc9c108e8c5035fb86762b70807100961c481c42d",
+    "lean/Counting43.lean": "8638eca7cc31bf680a2f2c4dd99426d92088ae5763b013549d2ed90474369e0f",
+    "lean/Cuts43.lean": "2e2ecccf7ee126a4fef540848cbffad3b622efbb8f3c4b2ef15f641d3bb06db9",
+    "lean/Defs43.lean": "70597d2edbcb6c36b29029ba3135a9e15be42e77d17f58db9f6fbff6cbcdd69f",
+    "lean/Frame43.lean": "fa38c765b149de193b7491a57cbac81fc2327553017e16464a13f7f09a489bb3",
+    "lean/Isolation43.lean": "347755efc67e5e6ae011b19738d283de5382a6515ff7d189e92ac4553a5e71a0",
+    "lean/Lower43.lean": "709c8d60028f6805b2350b629d94fac66b13b4c7cdce711e338d7cb8d00c1b4b",
+    "lean/Nine43.lean": "577c8611093e6e0e3b3de0d820f895486d169eea8ddb3e0907877d1730401f21",
+    "lean/Overlap43.lean": "d6fc9be2a5bd111fc00cde301ce47520fc6b61b4a5dbed8f0d9233aea69fccae",
+    "lean/Small43.lean": "62c7da7342a8132f2539dd48758eaae7b8099163fd90cea3a5a07e2e911f8466",
+    "lean/lake-manifest.json": "59eb84be470f1f09961ae258faee37c4f75643297a689cccff4175f1a3c6d909",
+    "lean/lakefile.toml": "67577921ef6914310b9e03313e9e2cadf206f37a3e07b7132f77d7e436097be2",
+    "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+  },
+  "dependency_commits": {
+    "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+    "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+    "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+    "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+    "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+    "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+    "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+    "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "local_replay_modules": [
+    "Defs43",
+    "Small43",
+    "Cuts43",
+    "Counting43",
+    "Lower43",
+    "Frame43",
+    "Nine43",
+    "Overlap43",
+    "Isolation43",
+    "Contract43",
+    "Audit43"
+  ],
+  "project_module_count": 11,
+  "external_computational_certificate": {
+    "status": "PASS",
+    "depends_on_external_certificate": false
+  }
+}

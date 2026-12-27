@@ -1,0 +1,10 @@
+L4 k 3 n 12 m 14 cliques 2 iota 3 (6, 7, 8) bad_edges 0 [] common 0 cuts [] bridges []
+L3 k 3 n 10 m 12 cliques 2 iota 2 (6, 7) bad_edges 2 [(6, 7)] common 0 cuts [] bridges []
+L4 k 4 n 14 m 20 cliques 2 iota 3 (8, 9, 10) bad_edges 0 [] common 0 cuts [] bridges []
+L3 k 4 n 12 m 18 cliques 2 iota 2 (8, 9) bad_edges 2 [(8, 9)] common 0 cuts [] bridges []
+L4 k 5 n 16 m 28 cliques 2 iota 3 (10, 11, 12) bad_edges 0 [] common 0 cuts [] bridges []
+L3 k 5 n 14 m 26 cliques 2 iota 2 (10, 11) bad_edges 2 [(10, 11)] common 0 cuts [] bridges []
+K3 k 3 n 3 m 3 cliques 1 iota 2 (0, 1) bad_edges 3 [(0, 1)] common 0 cuts [] bridges []
+K3-e k 3 n 3 m 2 cliques 0 iota 0 () bad_edges 2 [(0, 2)] common 0 cuts [2] bridges [(0, 2), (1, 2)]
+bowtie k 3 n 5 m 6 cliques 2 iota 2 (0, 1) bad_edges 6 [(0, 1)] common 0 cuts [0] bridges []
+FIRST controls PASS

@@ -1,0 +1,18 @@
+{
+  "modules": 11,
+  "replayed": 11,
+  "types": 119,
+  "parser_negative": 5,
+  "parser_wrapped": true,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "wall_s": 50.501,
+  "cpu_s": 50.197,
+  "maxrss_kib": 1814996,
+  "audit_sha256": "d5f864e18ebd70466a34c31023ebb9d83894608edb89dcf3e39aed57e6493e9b",
+  "dependencies": "pinned external oleans, repositories checked at HEAD only",
+  "status": "PASS"
+}

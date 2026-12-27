@@ -1,0 +1,9 @@
+offset altered 86b2b80b90f7724ce4f9f9b79c902e0daeed0c91f50c4a3e6537f6bd34af2d9a 1 ['offset_altered.lean:48:2: error: Tactic `decide` proved that the proposition']
+offset restored 577c8611093e6e0e3b3de0d820f895486d169eea8ddb3e0907877d1730401f21 0 []
+wrong_order altered d395c3f62291532f155126950d166304af2aa43db514888910b4d2725df01f83 1 ['wrong_order_altered.lean:78:2: error: Type mismatch: After simplification, term']
+wrong_order restored 788157a850969f80b2266c3dc9c108e8c5035fb86762b70807100961c481c42d 0 []
+drop_own_point altered 01f7f65381eb28b7df3764cd0623a13874bc5330de40e191a2ce64201ff7a00d 1 ['drop_own_point_altered.lean:28:28: error: Invalid `⟨...⟩` notation: The expected type `hw ∈ D ∧ G.Adj hw w → ?m.16` is not an inductive type']
+drop_own_point restored 788157a850969f80b2266c3dc9c108e8c5035fb86762b70807100961c481c42d 0 []
+edge_threshold altered e7a4b5c80e6f9928e2c2dc3aff0814eda9b3d855a049d55ba6c5dcd9313df6b9 1 ['edge_threshold_altered.lean:80:3: error: Application type mismatch: The argument']
+edge_threshold restored 62c7da7342a8132f2539dd48758eaae7b8099163fd90cea3a5a07e2e911f8466 0 []
+altered rejected 4/4, original accepted 4/4
